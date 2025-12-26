@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>الدبدوب الأزرق يعتذر</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffb6c1, #cce6ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Tahoma, sans-serif;
+    direction: rtl;
+}
+
+/* قلوب */
+.heart {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: pink;
+    transform: rotate(45deg);
+    animation: float 7s infinite;
+    opacity: 0.6;
+}
+.heart::before,
+.heart::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: pink;
+    border-radius: 50%;
+}
+.heart::before { top: -9px; left: 0; }
+.heart::after { left: -9px; top: 0; }
+
+@keyframes float {
+    0% { bottom: -10%; opacity: 0; }
+    50% { opacity: 0.8; }
+    100% { bottom: 110%; opacity: 0; }
+}
+
+.container {
+    text-align: center;
+    z-index: 2;
+}
+
+/* الدبدوب */
+.bear {
+    width: 200px;
+    height: 200px;
+    background: #4aa3ff;
+    border-radius: 50%;
+    position: relative;
+    margin: auto;
+    animation: sad 2s infinite;
+}
+
+/* الأذنان */
+.ear {
+    width: 60px;
+    height: 60px;
+    background: #4aa3ff;
+    border-radius: 50%;
+    position: absolute;
+    top: -20px;
+}
+.ear.left { left: -20px; }
+.ear.right { right: -20px; }
+
+/* العيون */
+.eye {
+    width: 30px;
+    height: 30px;
+    background: #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 70px;
+}
+.eye.left { left: 50px; }
+.eye.right { right: 50px; }
+
+.pupil {
+    width: 12px;
+    height: 12px;
+    background: #000;
+    border-radius: 50%;
+    position: absolute;
+    top: 9px;
+    left: 9px;
+}
+
+/* دموع */
+.tear {
+    width: 6px;
+    height: 22px;
+    background: #9ddcff;
+    border-radius: 10px;
+    position: absolute;
+    top: 100px;
+    animation: cry 1.5s infinite;
+}
+.tear.left { left: 62px; }
+.tear.right { right: 62px; }
+
+/* الفم */
+.mouth {
+    width: 50px;
+    height: 25px;
+    border-bottom: 4px solid #003366;
+    border-radius: 0 0 40px 40px;
+    position: absolute;
+    bottom: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.speech {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    margin-top: 20px;
+    font-size: 18px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #ff69b4;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff1493;
+}
+
+@keyframes cry {
+    0% { opacity: 0; transform: translateY(0); }
+    50% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(20px); }
+}
+
+@keyframes sad {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+}
+</style>
+</head>
+
+<body>
+
+<script>
+for (let i = 0; i < 20; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDelay = Math.random() * 5 + "s";
+    heart.style.animationDuration = 5 + Math.random() * 5 + "s";
+    document.body.appendChild(heart);
+}
+</script>
+
+<div class="container">
+    <div class="bear">
+        <div class="ear left"></div>
+        <div class="ear right"></div>
+
+        <div class="eye left"><div class="pupil"></div></div>
+        <div class="eye right"><div class="pupil"></div></div>
+
+        <div class="tear left"></div>
+        <div class="tear right"></div>
+
+        <div class="mouth"></div>
+    </div>
+
+    <div class="speech">
+        💙 أنا آسف لم أقصد إزعاجك  
+        <br>
+        وأحبك يا مولاتي خديجة 💙
+    </div>
+
+    <button onclick="playCry()">🔊 شغّل صوت</button>
+
+    <audio id="crySound" loop>
+        <source src="cry.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<script>
+function playCry() {
+    document.getElementById("crySound").play();
+}
+</script>
+
+</body>
+</html>
